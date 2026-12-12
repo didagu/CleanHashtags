@@ -1,10 +1,16 @@
 # CleanHashtags
 
+**[Try the live demo](https://cleanhashtags.didagou.workers.dev/)**
+
 Banned & restricted hashtag checker for Instagram. (Formerly HashDetector.)
 
 CleanHashtags tells you which of your Instagram hashtags are known to be banned or restricted, so you can drop them before you post. Paste up to 30 hashtags and get a verdict for each one, with where that verdict comes from and how old it is.
 
-It runs on Cloudflare's free Workers plan: one Worker serves the React app and a small JSON API backed by a D1 database.
+![CleanHashtags showing the hashtag input and a note about how results are sourced](docs/images/cleanhashtags.png)
+
+## What I built
+
+I rebuilt the original checker as a TypeScript app. A single Cloudflare Worker serves the [React UI](apps/web/src/App.tsx) and a JSON API backed by D1. The UI and API share validation schemas, and the [API tests](apps/api/test/check.test.ts) cover the check endpoint. The [architecture decision](docs/adr/0001-stack-and-data-source.md) explains why I replaced scraping with a curated list and how the app handles missing data.
 
 ## How verdicts work
 
